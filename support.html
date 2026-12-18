@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5fbfb">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<title>HolyPad — скачать и поддержать</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="download.css?v=1">
+<link rel="stylesheet" href="support.css?v=111w1">
+<script defer src="support.js?v=111w1"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="icons">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.84 4.65a5.55 5.55 0 0 0-7.87 0L12 5.61l-.97-.96a5.56 5.56 0 0 0-7.87 7.87L12 21.3l8.84-8.78a5.56 5.56 0 0 0 0-7.87Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h10.3v10.3H1zM12.7 1H23v10.3H12.7zM1 12.7h10.3V23H1zm11.7 0H23V23H12.7z"/></symbol>
+<symbol id="droid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M.2 18.5a11.8 11.8 0 0 1 23.6 0zM5.2 14a1.05 1.05 0 1 0 2.1 0 1.05 1.05 0 1 0-2.1 0m11.5 0a1.05 1.05 0 1 0 2.1 0 1.05 1.05 0 1 0-2.1 0"/></g><path stroke-width="1.3" d="m4.2 4 3.2 5.3M19.8 4l-3.2 5.3"/></symbol>
+<symbol id="apple" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M16.8 1c.2 1.4-.5 3.1-1.4 4.2-1 1.1-2.3 1.9-3.8 1.8-.2-1.6.6-3 1.5-4A5.7 5.7 0 0 1 16.8 1Zm4.7 16.2c-.5 1.4-1.2 2.7-2.2 4-1 1.3-2 2.4-3.5 2.3-1.3 0-1.9-.9-3.9-.9-1.8 0-2.5.9-3.8.9-1.5 0-2.6-1.3-3.5-2.5C1.5 16.5.9 10.5 4.8 8c1.7-1.1 3.5-1.3 5.3-.6.7.2 1.5.6 2 .6s1.3-.4 2.1-.7c2.4-.9 5-.2 6.5 1.8-3.2 2.1-3.3 6.4.8 8.1Z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></symbol>
+</svg>
+<header><div class="brand"><img width="42" height="42" src="assets/logo.png" alt=""><span>HolyPad<img width="78" src="assets/signature.png" alt="by Ivan Kononenko"></span></div>
+<button id="lang" type="button" aria-label="Switch to English">EN</button></header>
+<main>
+<section>
+<p id="warning" role="alert">Для продолжения откройте <a href="https://ivankononenko4777507-star.github.io/holypad-site/support.html" target="_top" rel="noopener noreferrer">защищённую страницу HolyPad</a> в браузере с поддержкой JavaScript.</p>
+<div id="content" hidden></div>
+<template id="controls">
+<div class="topline"><div class="thanks"><svg aria-hidden="true"><use href="#heart"></use></svg><span id="eyebrow"></span></div>
+<button id="switch" type="button" class="under"></button></div>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div id="devices"></div>
+<div id="options" hidden>
+<div class="offers">
+<a class="offer" id="fixed" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#heart"></use></svg><span></span><strong>100 ₽</strong></a>
+<a class="offer" id="custom" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#heart"></use></svg><span></span><strong></strong></a>
+<a class="offer" id="free"><svg aria-hidden="true"><use href="#down"></use></svg><span><span id="later"></span> <b id="now"></b></span></a>
+</div>
+<div class="safety"><svg aria-hidden="true"><use href="#lock"></use></svg><span id="safety"></span></div>
+</div>
+<div id="resume" hidden aria-live="polite"><a id="take-file"></a>
+<button id="choice" type="button" class="under"></button></div>
+</template>
+<a hidden id="win-help" href="./?device=x64#install">Первый запуск и SmartScreen · инструкция с картинками</a>
+</section>
+<a hidden id="mac-help" href="https://ivankononenko4777507-star.github.io/holypad-site/?device=mac#install">Как установить на Mac</a>
+</main>
+<footer>© Ivan Kononenko, 2026</footer>
+</body></html>

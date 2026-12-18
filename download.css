@@ -1,0 +1,28 @@
+@font-face{font-family:Manrope;src:url(assets/font/manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/font/manrope-cyrillic-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;color:#112f40;font:500 16px/1.6 Manrope,Arial,sans-serif;background:linear-gradient(112deg,#f6fcff,#eafaf5)}
+.icons{position:absolute}
+header,.brand,.thanks,#take-file{display:flex;align-items:center}
+header{margin:0 auto;width:min(92%,1050px);padding:22px 0;justify-content:space-between}
+.brand{font-size:28px;letter-spacing:-1.6px;font-weight:800;line-height:1;gap:10px}
+.brand>img{border-radius:24%}
+.brand span img{display:block;margin:0 0 -3px auto;filter:brightness(.38) sepia(1) hue-rotate(133deg) saturate(4)}
+#lang{cursor:pointer;background:white;font:700 14px Manrope,Arial,sans-serif;border:1px solid #cce4e2;color:#006e71;border-radius:20px;padding:8px 14px}
+main{width:100%;padding:20px 14px 40px;flex:auto;display:grid;place-items:center;background:url(assets/staff.svg) center/cover no-repeat}
+section{width:min(100%,520px);padding:clamp(22px,6vw,42px);border:1px solid #d5eeec;border-radius:28px;box-shadow:0 20px 64px #09434812;background:#fff}
+.thanks{font-size:15px;gap:9px;color:#007771;font-weight:750}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(27px,6vw,37px);letter-spacing:-.043em;font-weight:800;line-height:1.16;margin:18px 0 12px;text-wrap:balance}
+p{color:#486271;margin:0;text-wrap:pretty}
+#take-file{margin-top:27px;border-radius:15px;min-height:56px;justify-content:center;gap:10px;font-weight:750;color:white;background:linear-gradient(110deg,#007c9b,#008880 62%,#12996e);text-decoration:none;box-shadow:0 7px 20px #13898024}
+#take-file:hover{filter:brightness(.94)}
+#filename{text-align:center;margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+details{border-top:1px solid #e1efed;margin-top:23px;padding-top:18px}
+summary{cursor:pointer;font-size:15px;color:#007675;font-weight:750}
+ol{font-size:15px;color:#365362;padding-left:22px;margin-bottom:0}
+li{margin:9px 0;overflow-wrap:anywhere}
+li::marker{font-weight:750;color:#007675}
+footer{padding:10px 0 22px;text-align:center;color:#496974;font-size:13px}
+@media(max-width:400px){.brand{font-size:25px}p{font-size:15px}main{padding-top:0}}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 700" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="a"><stop stop-color="#65d6e0"/><stop offset=".43" stop-color="#82dece"/><stop offset="1" stop-color="#7acb98"/></linearGradient>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#50bdca" stop-opacity=".23"/><stop offset="1" stop-color="#dbfff1" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="staff"><stop stop-color="#1bacae" stop-opacity=".34"/><stop offset=".29" stop-color="#42b6aa" stop-opacity=".1"/><stop offset=".57" stop-color="#2aa794" stop-opacity=".46"/><stop offset="1" stop-color="#009e84" stop-opacity=".33"/></linearGradient>
+ <path id="line" d="M-50 495 C210 733 542 650 733 328 S1099 55 1306 181 S1502 217 1690 35"/>
+ <g id="note"><ellipse rx="9" ry="6" transform="rotate(-20)"/><path d="M5.8 0h3v-40h-3z"/></g>
+ <g id="pair"><use xlink:href="#note"/><use xlink:href="#note" x="30" y="-8"/><path d="M6-39l33-9v8L6-31z"/></g>
+</defs>
+<path fill="url(#a)" opacity=".15" d="M0 501C276 760 526 659 748 404S1157 366 1310 355 1520 323 1600 266V700H0Z"/>
+<path fill="url(#a)" opacity=".21" d="M0 550Q375 812 829 527C1115 354 1291 595 1600 342V700H0Z"/>
+<path fill="url(#b)" d="M0 615C462 766 549 546 877 525S1206 707 1600 438V700H0Z"/>
+<path d="M0 572C287 790 532 594 790 518S1234 711 1600 388" fill="none" stroke="#fff" opacity=".8" stroke-width="2"/>
+<path d="M0 620C462 770 650 465 902 526S1264 686 1600 491" fill="none" stroke="#fff" stroke-width="1.2"/>
+<g stroke="url(#staff)" fill="none" stroke-width="1.35">
+<use xlink:href="#line" y="0"/><use xlink:href="#line" y="14"/><use xlink:href="#line" y="28"/><use xlink:href="#line" y="42"/><use xlink:href="#line" y="56"/>
+</g>
+<g fill="#159e9c">
+ <use xlink:href="#pair" opacity=".23" transform="translate(52 614) rotate(26) scale(.8)"/>
+ <use xlink:href="#note" opacity=".25" transform="translate(314 670) rotate(18) scale(.7)"/>
+ <use xlink:href="#pair" opacity=".28" transform="translate(635 502) rotate(-19) scale(.73)"/>
+ <use xlink:href="#note" opacity=".35" transform="translate(719 390) rotate(-11) scale(.75)"/>
+ <use xlink:href="#pair" opacity=".24" transform="translate(840 155) rotate(-21) scale(.86)"/>
+ <use xlink:href="#note" opacity=".45" transform="translate(1152 127) rotate(11) scale(.72)"/>
+ <use xlink:href="#pair" opacity=".47" transform="translate(1490 233) rotate(3) scale(1.05)"/>
+ <use xlink:href="#note" opacity=".31" transform="translate(1566 170) rotate(-12)"/>
+</g></svg>
