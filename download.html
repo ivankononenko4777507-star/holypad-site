@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,18 +8,24 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>HolyPad — скачать приложение</title>
+<script src="theme.js?v=4e91ec4af5"></script>
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="download.css?v=1">
 <script defer src="download.js?v=111w1"></script>
+<link rel="stylesheet" href="theme.css?v=2efb546420">
 </head>
-<body>
+<body class="checkout">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="icons">
 <symbol id="heart" viewBox="0 0 24 24"><path d="M20.84 4.65a5.55 5.55 0 0 0-7.87 0L12 5.61l-.97-.96a5.56 5.56 0 0 0-7.87 7.87L12 21.3l8.84-8.78a5.56 5.56 0 0 0 0-7.87Z"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
 <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 </svg>
 <header><div class="brand"><img width="42" height="42" src="assets/logo.png" alt=""><span>HolyPad<img width="78" src="assets/signature.png" alt="by Ivan Kononenko"></span></div>
-<button id="lang" type="button" aria-label="Switch to English">EN</button></header>
+<button id="lang" type="button" aria-label="Switch to English">EN</button>
+<button id="theme" type="button" hidden aria-label="Сменить тему">
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1a9 9 0 1 0 9.9 9.9Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6M18 18l1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+</button></header>
 <main>
 <section>
 <div class="thanks"><svg aria-hidden="true"><use href="#heart"></use></svg><span id="thanks">Спасибо за поддержку!</span></div>

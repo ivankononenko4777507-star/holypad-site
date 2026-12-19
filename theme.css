@@ -1,0 +1,136 @@
+/* Shared theme control on the landing, support and download pages. */
+#theme {
+  display:inline-grid; place-items:center; flex:0 0 auto; width:42px; height:42px;
+  padding:0; border:0; border-radius:50%; background:transparent; color:inherit;
+  cursor:pointer; touch-action:manipulation; transition:background-color .15s, color .15s;
+}
+#theme:focus-visible {outline:3px solid #e19928; outline-offset:2px}
+#theme:hover {background:#0fa7931c; color:#047776}
+#theme svg {display:block; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round}
+#theme[hidden],html[data-theme=dark] #theme .moon,html[data-theme=light] #theme .sun {display:none}
+.brand + #lang {margin-left:auto; margin-right:12px}
+.tools {gap:clamp(12px,1.3vw,21px)}
+@media(max-width:1090px) and (min-width:901px){
+  nav {gap:14px}
+  .tools {gap:8px}
+  .tools .share {padding-inline:13px}
+}
+@media(max-width:970px) and (min-width:901px){
+  .tools .share span {display:none}
+  .tools .share {width:40px; padding:8px}
+}
+@media(max-width:620px){
+  .tools {gap:10px}
+  .tools .share span {display:none}
+  .tools .share {width:38px; padding:7px}
+  #theme {width:38px; height:40px}
+  #theme svg {width:22px; height:22px}
+}
+@media(max-width:400px){
+  .header-inner {width:94%}
+  .tools {gap:7px}
+  #lang .icon {display:none}
+  .brand + #lang {margin-right:5px}
+}
+@media(max-width:350px){
+  .tools {gap:4px}
+  .tools .share {width:34px; min-height:34px}
+  .header-inner .logo {font-size:20px; gap:5px}
+  .header-inner .logo>img {width:31px}
+  .header-inner .logo span img {width:57px}
+  .brand {font-size:23px}
+}
+
+/* Night palette */
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --ink:#f2f7fc; --muted:#bdcddd; --teal:#5be6d6; --line:#263c4b;
+  --ground:#09131f; --panel:#101f2d; --subtle:#0c1926; --well:#132936;
+  --light:#102633; --tint:#103337; --stroke:#317075; --aqua:#63eff1;
+  --brand:linear-gradient(110deg,#008baa,#008e8c 56%,#0ba571);
+  --shadow:0 12px 30px rgba(0,6,14,.22);
+  background:var(--ground); color:var(--ink);
+}
+html[data-theme=dark] body {color:var(--ink); background:var(--ground)}
+html[data-theme=dark] ::selection {background:#11635f; color:white}
+html[data-theme=dark] #theme:hover {color:var(--teal)}
+html[data-theme=dark] :is(.logo,.brand) span img {filter:brightness(0) saturate(100%) invert(86%) sepia(43%) saturate(727%) hue-rotate(110deg) brightness(94%)}
+html[data-theme=dark] #lang .lang-alt {color:#b4c6d9; border-color:#4a6174}
+html[data-theme=dark] .skip {background:var(--panel)}
+html[data-theme=dark] body:not(.checkout) header {background:#09131ff5; box-shadow:0 1px 0 #314656}
+html[data-theme=dark] :is(nav a,.textlink,footer a,.guide,.under a,.under button):hover {color:var(--aqua)}
+html[data-theme=dark] .share {color:#81f7e9; border-color:#52d9d3}
+html[data-theme=dark] :is(.share,.secondary):hover {background:#12686644}
+html[data-theme=dark] .hero {
+  background:radial-gradient(ellipse 52% 84% at 82% 57%,#006253 0%,#00433ed9 42%,transparent 95%),
+    linear-gradient(110deg,#08121f 5%,#091727 50%,#082529);
+  box-shadow:inset 0 -1px #334c59;
+}
+html[data-theme=dark] .hero:before {filter:saturate(1.9) brightness(.76); opacity:.78; mask-image:linear-gradient(#000 52%,#0007 83%,#0004)}
+html[data-theme=dark] .hero:after {background:radial-gradient(ellipse 37% 56% at 19% 46%,#081422 4%,#081422c2 61%,transparent),linear-gradient(0deg,#09131fe6,transparent 17%)}
+html[data-theme=dark] .version {border-color:#168e86; color:#81f6ed; background:#0b292eeb}
+html[data-theme=dark] .version i {background:#2fd8a3}
+html[data-theme=dark] em {background-image:linear-gradient(110deg,#0dddf4,#1ce8ce 57%,#43e898)}
+html[data-theme=dark] .lead {color:#d1dfec}
+html[data-theme=dark] .primary {box-shadow:0 7px 21px #001c2860}
+html[data-theme=dark] .primary:hover {filter:brightness(1.1)}
+html[data-theme=dark] .secondary {color:#78f3eb; background:#091e28c9; border-color:#35d4cf}
+html[data-theme=dark] .on {color:#d8e6ed}
+html[data-theme=dark] :is(.note,.total,.size) {color:var(--muted)}
+html[data-theme=dark] .computer {filter:drop-shadow(0 14px 12px #00091096)}
+html[data-theme=dark] .glass {background:#0e202e}
+html[data-theme=dark] .glass:after {background:#e5edf5}
+html[data-theme=dark] :is([data-shot=windows],#modal-content img[src^="assets/windows-"]) {filter:url(#night-screen)}
+html[data-theme=dark] :is([data-shot=android],#modal-content img[src^="assets/android-"]) {filter:url(#night-phone)}
+html[data-theme=dark] :is(.total .icon:first-child,.countrow .icon,.save-code) {color:var(--teal)}
+@media(max-width:900px){html[data-theme=dark] nav {background:var(--panel); box-shadow:var(--shadow)}}
+@media(max-width:760px){
+  html[data-theme=dark] .hero {background:radial-gradient(ellipse 95% 47% at 66% 75%,#006253,#00383490 52%,transparent 96%),#081422}
+  html[data-theme=dark] .hero:after {background:linear-gradient(0deg,#09131fee,transparent 12%)}
+}
+
+/* Device cards, demo, installation and FAQ. Keep the operating system examples in their original colours. */
+html[data-theme=dark] :is(.targets article,.demo,.walk-card,dialog) {background:var(--panel); border-color:var(--line); box-shadow:var(--shadow)}
+html[data-theme=dark] .targets article:hover {border-color:#368687}
+html[data-theme=dark] .targets article.recommended {border-color:#2abaae; background:linear-gradient(145deg,#103737,#10212f 78%)}
+html[data-theme=dark] .platform-head .icon {color:#63bcff}
+html[data-theme=dark] #card-android .platform-head .icon {color:#53e19b}
+html[data-theme=dark] :is(#card-ios,#card-mac) .platform-head .icon {color:var(--ink)}
+html[data-theme=dark] :is(.reco,.file,.feature-list .icon,.demo-top>span,#card-mac h3 small,#steps li:before) {background:var(--tint); color:var(--teal)}
+html[data-theme=dark] .recommended .file {background:var(--brand); color:white}
+html[data-theme=dark] .soft {background:var(--subtle)}
+html[data-theme=dark] :is(.controls select,#modal-content input) {border-color:#395565; background:var(--ground); color:var(--ink)}
+html[data-theme=dark] .controls button {background:var(--tint); color:var(--teal)}
+html[data-theme=dark] :is(.controls button,.platforms button):hover {background:#18494e; color:white}
+html[data-theme=dark] #song .section {color:#59e8b8}
+html[data-theme=dark] #song .chord {color:#67d9ff}
+html[data-theme=dark] :is(.platforms,.walk-end) {background:var(--well)}
+html[data-theme=dark] .platforms button[aria-pressed=true] {background:#097b7e; color:white}
+html[data-theme=dark] .wg-verify,html[data-theme=dark] #example {background:linear-gradient(120deg,#103635,#122736); border-color:var(--stroke)}
+html[data-theme=dark] .wg-verify .btn {background:var(--panel)}
+html[data-theme=dark] .wg-verify .btn:hover {background:var(--tint)}
+html[data-theme=dark] :is(#example>span,#wg-status) {color:#81edd8; border-color:var(--stroke)}
+html[data-theme=dark] #wg-status[data-state=error] {color:#ffb99d}
+html[data-theme=dark] .walk-picture>.icon {color:#065f64}
+html[data-theme=dark] .walk-picture:hover>.icon {background:#006b71; color:white}
+html[data-theme=dark] .walk-scene {color-scheme:light; --ink:#112f40; --teal:#007e81; --muted:#486271; --line:#dce9e9}
+html[data-theme=dark] details {border-color:var(--line)}
+html[data-theme=dark] .spread {background:linear-gradient(102deg,#064966,#006362 62%,#075745); border:1px solid #207774}
+html[data-theme=dark] .spread .btn {color:#abfff5; background:#082c3866; border:1px solid #87efe0}
+html[data-theme=dark] dialog {outline:1px solid #304a59; color:var(--ink)}
+html[data-theme=dark] dialog::backdrop {background:#010710bd}
+html[data-theme=dark] #close {background:var(--well); color:var(--ink)}
+html[data-theme=dark] .qr {background:#fff; border-radius:9px}
+
+/* Support and download pages */
+html[data-theme=dark] body.checkout {background:radial-gradient(ellipse at 86% 54%,#074239a8,transparent 65%),var(--ground)}
+html[data-theme=dark] .checkout main {background-image:linear-gradient(#09131f7a,#09131fc9),url(assets/staff.svg)}
+html[data-theme=dark] .checkout section {background:var(--panel); border-color:var(--line); box-shadow:var(--shadow)}
+html[data-theme=dark] .checkout :is(p,ol,footer,.safety) {color:var(--muted)}
+html[data-theme=dark] .checkout :is(.thanks,summary,.safety svg,a:not(.offer),#win-help,#mac-help,.under) {color:var(--teal)}
+html[data-theme=dark] .checkout li::marker {color:var(--teal)}
+html[data-theme=dark] .checkout :is(#lang,#devices button,#custom) {color:var(--teal); background:var(--tint); border-color:var(--stroke)}
+html[data-theme=dark] .checkout :is(#take-file,#fixed) {color:white; background:var(--brand)}
+html[data-theme=dark] .checkout #free {color:var(--muted); background:#0d1b28; border-color:#375466}
+html[data-theme=dark] .checkout #free :is(svg,b) {color:var(--teal)}
+html[data-theme=dark] .checkout :is(#devices button,.offer,#take-file):hover {filter:brightness(1.1)}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,6 +14,7 @@
 <link rel="canonical" href="https://ivankononenko4777507-star.github.io/holypad-site/">
 <meta property="og:url" content="https://ivankononenko4777507-star.github.io/holypad-site/">
 <meta property="og:image" content="https://ivankononenko4777507-star.github.io/holypad-site/assets/cover.png">
+<script src="theme.js?v=4e91ec4af5"></script>
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/font/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/font/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,8 +25,23 @@
 <script defer src="windows-guide.js?v=111w1"></script>
 <script defer src="guide.js?v=111w1"></script>
 <script defer src="site.js?v=111w1"></script>
+<link rel="stylesheet" href="theme.css?v=2efb546420">
 </head>
 <body>
+<svg class="icons" aria-hidden="true" width="0" height="0"><defs>
+<filter id="night-screen" x="0%" y="0%" width="100%" height="100%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" type="matrix" values=".4 -1.32 -.16 0 1.14  -.55 -.32 -.15 0 1.14  -.51 -1.23 .77 0 1.14  0 0 0 1 0" result="night"/>
+<feFlood x="0" y="0" width="1" height="0.0918" result="bar"/>
+<feComposite in="SourceGraphic" in2="bar" operator="in" result="brand"/>
+<feMerge><feMergeNode in="night"/><feMergeNode in="brand"/></feMerge>
+</filter>
+<filter id="night-phone" x="0%" y="0%" width="100%" height="100%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" type="matrix" values=".4 -1.32 -.16 0 1.14  -.55 -.32 -.15 0 1.14  -.51 -1.23 .77 0 1.14  0 0 0 1 0" result="night"/>
+<feFlood x="0" y="0" width="1" height="0.0759" result="bar"/>
+<feComposite in="SourceGraphic" in2="bar" operator="in" result="brand"/>
+<feMerge><feMergeNode in="night"/><feMergeNode in="brand"/></feMerge>
+</filter>
+</defs></svg>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="icons">
 <symbol id="heart" viewBox="0 0 24 24"><path d="M20.84 4.65a5.55 5.55 0 0 0-7.87 0L12 5.61l-.97-.96a5.56 5.56 0 0 0-7.87 7.87L12 21.3l8.84-8.78a5.56 5.56 0 0 0 0-7.87Z"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
@@ -54,6 +70,10 @@
 <nav id="menu"><a href="#download" data-en="Download">Скачать</a><a href="#features" data-en="Features">Возможности</a><a href="#install" data-en="Installation">Установка</a><a href="#faq" data-en="FAQ">Вопросы</a></nav>
 <div class="tools">
 <button id="lang" title="English / Русский" aria-label="English / Русский"><svg class="icon" aria-hidden="true"><use href="#globe"></use></svg><span>RU</span><span class="lang-alt">EN</span></button>
+<button id="theme" type="button" hidden aria-label="Сменить тему">
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1a9 9 0 1 0 9.9 9.9Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6M18 18l1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+</button>
 <button class="btn share" data-share><svg class="icon" aria-hidden="true"><use href="#share"></use></svg><span data-en="Share">Поделиться</span></button>
 <button id="mobile-nav" aria-controls="menu" aria-expanded="false" aria-label="Меню / Menu"><svg class="icon" aria-hidden="true"><use href="#hamburger"></use></svg></button></div>
 </div></header>
