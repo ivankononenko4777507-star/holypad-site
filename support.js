@@ -18,17 +18,24 @@ let language=(params.get('lang')||navigator.language).startsWith('en')?'en':'ru'
 let platform=devices.includes(params.get('device'))?params.get('device'):null;
 let resumed=false;
 const safePage=()=>window.isSecureContext&&window.top===window.self&&location.origin+location.pathname===checkout;
+function packageVersion(device,requested){
+ const mobile=device==='android'||device==='ios';
+ const baseline=mobile?'1.10.12':'1.10.13';
+ if(mobile&&requested==='1.10.13')return baseline;
+ return requested&&requested.localeCompare(baseline,'en',{numeric:true})>=0?requested:baseline;
+}
 function downloadURL(){
+ const number=packageVersion(platform,version);
  if(platform==='ios')return appURL;
- const file=platform==='mac'?'HolyPad.dmg':platform==='android'?'HolyPad-'+version+'.apk':platform==='arm'?'HolyPadArm.exe':'HolyPad.exe';
+ const file=platform==='mac'?'HolyPad.dmg':platform==='android'?'HolyPad-'+number+'.apk':platform==='arm'?'HolyPadArm.exe':'HolyPad.exe';
  if(platform==='mac' && version.localeCompare('1.10.11','en',{numeric:true})<0)return releaseRoot+'latest/download/HolyPad.dmg';
- return releaseRoot+'download/v'+version+'/'+file;
+ return releaseRoot+'download/v'+number+'/'+file;
 }
 function saveState(){
  const url=new URL(checkout);
  if(platform)url.searchParams.set('device',platform);
  url.searchParams.set('lang',language);
- url.searchParams.set('v',version);
+ url.searchParams.set('v',packageVersion(platform,version));
  if(resumed)url.hash='download';
  try{history.replaceState(resumed?{resume:true}:null,'',url)}catch{}
 }
@@ -121,7 +128,9 @@ function start(){
   .then(r=>r.ok?r.json():null).then(r=>{
    const v=r?.tag_name?.slice(1);
    if(!versionPattern.test(v||'')||r.tag_name!=='v'+v||r.draft||r.prerelease||resumed||history.state?.resume)return;
-   if(!['HolyPad.dmg','HolyPad.exe','HolyPadArm.exe','HolyPad-'+v+'.apk'].every(n=>r.assets?.some(a=>a.name===n&&a.state==='uploaded')))return;
+   const required=['HolyPad.dmg','HolyPad.exe','HolyPadArm.exe'];
+   if(v!=='1.10.13')required.push('HolyPad-'+v+'.apk');
+   if(!required.every(n=>r.assets?.some(a=>a.name===n&&a.state==='uploaded')))return;
    if(v.localeCompare(version,'en',{numeric:true})>0){version=v;saveState();draw()}
   }).catch(()=>{});
  }

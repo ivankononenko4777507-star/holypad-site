@@ -3,10 +3,16 @@
 // Accept platform identifiers only. No amount, external destination or user ID in the URL.
 const query=new URLSearchParams(location.search);
 const platform=query.get('device');
+function packageVersion(device,requested){
+ const mobile=device==='android'||device==='ios';
+ const baseline=mobile?'1.10.12':'1.10.13';
+ if(mobile&&requested==='1.10.13')return baseline;
+ return requested&&requested.localeCompare(baseline,'en',{numeric:true})>=0?requested:baseline;
+}
 const version=query.get('v');
 const devices={x64:'Windows x64',arm:'Windows ARM64',mac:'Mac',android:'Android',ios:'iPhone'};
 const known=Object.hasOwn(devices,platform);
-const release=/^1\.\d{1,4}\.\d{1,4}$/.test(version||'')?version:null;
+const release=/^1\.\d{1,4}\.\d{1,4}$/.test(version||'')?packageVersion(platform,version):null;
 const app='https://ivankononenko4777507-star.github.io/holybook/';
 const builds='https://github.com/ivankononenko4777507-star/HolyPad/releases/';
 const ios=platform==='ios';

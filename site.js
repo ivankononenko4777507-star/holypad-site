@@ -46,7 +46,7 @@ function chooseSupport(p){
  const url=new URL('https://ivankononenko4777507-star.github.io/holypad-site/support.html');
  url.searchParams.set('device',p);
  url.searchParams.set('lang',language);
- url.searchParams.set('v',version());
+ url.searchParams.set('v',version(p));
  location.assign(url.href);
 }
 async function detectDevice(){
@@ -69,8 +69,16 @@ function filesize(n){
  const value=(n/(mb?1048576:1024)).toLocaleString(language,{maximumFractionDigits:mb?1:0});
  return value+' '+(mb?t('МБ','MB'):t('КБ','KB'));
 }
-function version(){return releaseList[0].v.slice(1)}
-function installer(p,r=releaseList[0]){
+// A desktop release can ship without a new APK. Select the newest available package per device.
+const desktopBuild={"v":"v1.10.13","files":[["HolyPad.exe",0,13227154,null,"sha256:a5bb862f4e98b7a78c064cb8c877368ea8cb315a9aaf7b531ef8847bdef073ed"],["HolyPadArm.exe",0,13395875,null,"sha256:4adb5770b23c160e4089f322a41443bb7929ab73d5430b6981bb6927c2629c8e"],["HolyPad.dmg",0,1837562,null,"sha256:746318899fa448e00a1a22d8387138b2fe60323dd98b9553371eaebc75ca2923"]]};
+const mobileBuild={"v":"v1.10.12","files":[["HolyPad-1.10.12.apk",0,267436,null,"sha256:612c5aef4273aa002ae5b7b9699d477488be932224bba498570f1f99ab1c6811"]]};
+function packageFor(p){
+ const mobile=p==='android'||p==='ios', fallback=mobile?mobileBuild:desktopBuild;
+ const current=mobile?releaseList.find(r=>installer('android',r)):releaseList[0];
+ return current&&current.v.localeCompare(fallback.v,'en',{numeric:true})>=0?current:fallback;
+}
+function version(p){return packageFor(p).v.slice(1)}
+function installer(p,r=packageFor(p)){
  if(p==='ios')return null;
  const name=p==='mac'?'HolyPad.dmg':p==='android'?'HolyPad-'+r.v.slice(1)+'.apk':p==='arm'?'HolyPadArm.exe':'HolyPad.exe';
  return r.files.find(row=>row[0]===name);
@@ -138,7 +146,7 @@ async function liveReleases(){
     if(r.draft||r.prerelease||!/^v\d+\.\d+\.\d+$/.test(r.tag_name)||!r.published_at)continue;
     const files=r.assets.filter(f=>f.state==='uploaded'&&Number.isSafeInteger(f.download_count)&&f.download_count>=0&&f.size>0).map(f=>[f.name,f.download_count,f.size,f.id,f.digest]);
     const release={id:r.id,v:r.tag_name,date:originals.get(r.tag_name)?.date||r.published_at,name:r.name,files};
-    if(legacy.every(p=>installer(p,release)))latest.push(release);
+    if(legacy.every(p=>installer(p,release)) || ['x64','arm','mac'].every(p=>installer(p,release)))latest.push(release);
    }
    if(rows.length<100)break;
   }
