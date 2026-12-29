@@ -70,7 +70,7 @@ function filesize(n){
  return value+' '+(mb?t('МБ','MB'):t('КБ','KB'));
 }
 // A desktop release can ship without a new APK. Select the newest available package per device.
-const desktopBuild={"v":"v1.10.13","files":[["HolyPad.exe",0,13227154,null,"sha256:a5bb862f4e98b7a78c064cb8c877368ea8cb315a9aaf7b531ef8847bdef073ed"],["HolyPadArm.exe",0,13395875,null,"sha256:4adb5770b23c160e4089f322a41443bb7929ab73d5430b6981bb6927c2629c8e"],["HolyPad.dmg",0,1837562,null,"sha256:746318899fa448e00a1a22d8387138b2fe60323dd98b9553371eaebc75ca2923"]]};
+const desktopBuild={"v":"v1.10.13","files":[["HolyPad.exe",0,13227562,null,"sha256:39df9358ed56a1476d326adc9ae5c264ad935c41ae8f2400f1f74dfe1eb542d2"],["HolyPadArm.exe",0,13395875,null,"sha256:4adb5770b23c160e4089f322a41443bb7929ab73d5430b6981bb6927c2629c8e"],["HolyPad.dmg",0,1837562,null,"sha256:746318899fa448e00a1a22d8387138b2fe60323dd98b9553371eaebc75ca2923"]]};
 const mobileBuild={"v":"v1.10.12","files":[["HolyPad-1.10.12.apk",0,267436,null,"sha256:612c5aef4273aa002ae5b7b9699d477488be932224bba498570f1f99ab1c6811"]]};
 function packageFor(p){
  const mobile=p==='android'||p==='ios', fallback=mobile?mobileBuild:desktopBuild;
@@ -107,7 +107,10 @@ function downloads(p){
  return releaseList.reduce((sum,r)=>{
   const prior=originals.get(r.v);
   if(prior&&r.id===prior.id)return sum;
-  return sum+(installer(p,r)?.[1]||0);
+  const asset=installer(p,r);
+  // Preserve the downloads made before the 1.10.13 x64 packaging fix.
+  const priorX64=p==='x64' && r.v==='v1.10.13' && asset && asset[3]!==954557296 ? 1 : 0;
+  return sum+priorX64+(asset?.[1]||0);
  },baseline);
 }
 const legacy=['x64','arm','android'];
